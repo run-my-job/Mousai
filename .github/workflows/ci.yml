@@ -1,25 +1,24 @@
-on:
-  push:
-    branches: [main]
-  pull_request:
+on: push
 
 name: CI
 
 jobs:
   checks:
     name: Checks
-    runs-on: ubuntu-22.04
+    runs-on: puzl-ubuntu-22.04
     steps:
       - uses: actions/checkout@v3
       # FIXME uncomment when we don't --skip ui_files anymore
       # - name: Download dependencies
       #   run: sudo apt -y install libgtk-4-dev
       - name: Run checks.py
-        run: curl https://raw.githubusercontent.com/SeaDve/scripts/main/checks.py | python - --verbose --skip rustfmt typos ui_files
+        run: curl 
+          https://raw.githubusercontent.com/SeaDve/scripts/main/checks.py | 
+          python - --verbose --skip rustfmt typos ui_files
 
   rustfmt:
     name: Rustfmt
-    runs-on: ubuntu-22.04
+    runs-on: puzl-ubuntu-22.04
     steps:
       - uses: actions/checkout@v3
       - name: Create blank versions of configured file
@@ -29,7 +28,7 @@ jobs:
 
   typos:
     name: Typos
-    runs-on: ubuntu-22.04
+    runs-on: puzl-ubuntu-22.04
     steps:
       - uses: actions/checkout@v3
       - name: Check for typos
@@ -37,7 +36,7 @@ jobs:
 
   flatpak:
     name: Flatpak
-    runs-on: ubuntu-22.04
+    runs-on: puzl-ubuntu-22.04
     container:
       image: bilelmoussaoui/flatpak-github-actions:gnome-nightly
       options: --privileged
